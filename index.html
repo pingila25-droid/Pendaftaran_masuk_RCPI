@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Komunitas</title>
+    <style>
+        /* Gaya Umum */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2E1B4E; /* Warna ungu gelap/navy, mirip gambar */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Gaya Header (Mirip Bagian Atas Gambar) */
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .logo-rhythm {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            /* MENGGUNAKAN NAMA FILE GAMBAR ANDA DI SINI */
+            background-image: url('Screenshot_20251214_104444_Alight Motion.jpg'); 
+            background-color: #f0f0f0;
+            background-size: cover;
+            background-position: center;
+            border: 4px solid white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            position: absolute;
+            right: 0;
+            top: -20px;
+        }
+
+        /* Gaya Label (Teks Pertanyaan) */
+        label {
+            display: block;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: lowercase;
+        }
+        label::first-letter {
+            text-transform: capitalize;
+        }
+        
+        /* Gaya Input Field (Kotak Putih Memanjang) */
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            box-sizing: border-box;
+            font-size: 18px;
+            background-color: white;
+            color: #333;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Gaya Tombol Daftar */
+        .submit-button {
+            margin-top: 40px;
+            background-color: #FFD700;
+            color: #2E1B4E;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        .submit-button:hover {
+            background-color: #e6c200;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-rhythm"></div>
+        </div>
+
+        <form id="registrationForm" action="#" method="POST">
+            <label for="nama">Nama?</label>
+            <input type="text" id="nama" name="nama" required>
+
+            <label for="ultah">ulang tahun?</label>
+            <input type="text" id="ultah" name="ultah" placeholder="DD/MM/YYYY" required>
+
+            <label for="asal_kota">asal kota?</label>
+            <input type="text" id="asal_kota" name="asal_kota" required>
+
+            <label for="kelas">kelas</label>
+            <input type="text" id="kelas" name="kelas" placeholder="Misal: 10, Mahasiswa" required>
+
+            <label for="game_rhythm">game rhythm dimainkan</label>
+            <input type="text" id="game_rhythm" name="game_rhythm" placeholder="Contoh: Osu!, Project Diva, Cytus" required>
+
+            <button type="submit" class="submit-button">DAFTAR & MASUK GRUP WHATSAPP</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah submit form bawaan HTML
+
+            // TAUTAN WHATSAPP ANDA
+            const whatsappLink = "https://chat.whatsapp.com/GYP8jjW4UhNGVbKLnu84EE";
+            
+            // ************************************************************
+            // CATATAN PENTING:
+            // Karena ini adalah HTML sederhana tanpa backend, script ini
+            // hanya mensimulasikan prosesnya:
+            
+            // 1. Ambil data (Nama, Ultah, dll.)
+            const formData = {
+                nama: document.getElementById('nama').value,
+                ultah: document.getElementById('ultah').value,
+                asal_kota: document.getElementById('asal_kota').value,
+                kelas: document.getElementById('kelas').value,
+                game_rhythm: document.getElementById('game_rhythm').value,
+            };
+
+            console.log("Data Formulir yang Diambil:", formData);
+            
+            // 2. Di dunia nyata, data ini akan dikirim ke server.
+
+            // 3. Setelah sukses terkirim, alihkan user ke grup WhatsApp.
+            alert("Pendaftaran berhasil! Anda akan diarahkan ke grup WhatsApp.");
+            window.location.href = whatsappLink; 
+            // ************************************************************
+        });
+    </script>
+</body>
+</html>
